@@ -4,6 +4,10 @@
   const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
   const calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
 
+  // On phones the analytics question waits until the first screen is out of the way. See .athero in site.css.
+  root.classList.add("athero");
+  new IntersectionObserver(([hero]) => root.classList.toggle("athero", hero.intersectionRatio > .35), { threshold: .35 }).observe(document.querySelector(".hero"));
+
   // The day. Each cue is [second it starts, line on the page] or [second, sound to caption].
   const cues = [[0, "Coffee pours. Birds outside."], [2.6, "a1"], [6.71, "p1"], [8.02, "a1b"], [10.77, "Driving. A turn signal clicks."], [13.47, "a2"], [16.82, "p2"], [18.37, "a2b"], [21.18, "A busy restaurant."], [24.78, "A door closes. Footsteps outside."], [25.78, "a3"], [29.52, "p3"], [30.8, "a3b"], [32.79, "Evening. Crickets."], [34.69, "a4"], [37.93, "p4"], [39.09, "a4b"], [40.38, "A phone rings."], [43.48, "Birds. Morning again."], [45.68, "a5"], [49.49, "a5b"], [51.94, "p5"], [53.4, "a5c"]];
   const audio = $("audio"), play = $("play"), bar = $("bar"), toggle = $("toggle"), caption = $("caption"), label = play.querySelector(".lab");
