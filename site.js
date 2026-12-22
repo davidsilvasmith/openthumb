@@ -1,110 +1,81 @@
 "use strict";
 {
-  const $ = id => document.getElementById(id);
-
-  // Permission text follows what Omamobile's compiler reports for each file.
-  const asks = {
-    promises: { why: "It reads this file:", list: "~/promises.json", done: "Your promises are on the home screen." },
-    projects: { why: "It reads this file:", list: "~/projects.json", done: "Your projects are on the home screen." },
-    person: { why: "It reads this file:", list: "~/people.json", done: "The next person to call is on the home screen." }
-  };
-  const slot = $("slot"), sheet = $("sheet"), undo = $("undo"), buttons = [...document.querySelectorAll("button.ask")];
-  const sources = { promises: $("file-code").textContent };
-  const still = matchMedia("(prefers-reduced-motion:reduce)").matches;
-  let pending = null, last = null;
-
+  const $ = id => document.getElementById(id), root = document.documentElement;
   const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
-  const say = text => { $("say").textContent = text; };
-  const press = name => buttons.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.ask === name)));
+  const calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
 
-  const tiles = {
-    promises() {
-      const t = el("div", "tile land"); t.append(el("small", "", "I promised"));
-      for (const [what, day] of [["Estimate, Alex", "Tue"], ["Call back, Mom", "Wed"], ["Photos, Priya", "Fri"]]) {
-        const r = el("span", "row", what); r.append(el("b", "", day)); t.append(r);
-      }
-      return t;
-    },
-    projects() {
-      const t = el("div", "tile land"); t.append(el("small", "", "Projects"));
-      for (const [name, next] of [["Kitchen", "Pick the tile"], ["Spring meetup", "Book the room"], ["Taxes", "Find the 1099s"]]) {
-        const r = el("span", "item", name); r.append(el("b", "", `Next: ${next}`)); t.append(r);
-      }
-      return t;
-    },
-    person() {
-      const t = el("div", "tile land");
-      t.append(el("small", "", "Call next"), el("span", "who", "Alex"), el("span", "", "Fixing the deck"), el("span", "item", "Last talked: Tuesday"), el("b", "", "You owe: a yes or no on the estimate"));
-      return t;
-    }
+  // The day. Each cue is [second it starts, line on the page] or [second, sound to caption].
+  const cues = [[0, "Coffee pours. Birds outside."], [2.6, "a1"], [6.71, "p1"], [8.02, "a1b"], [10.77, "Driving. A turn signal clicks."], [13.47, "a2"], [16.82, "p2"], [18.37, "a2b"], [21.18, "A busy restaurant."], [24.78, "A door closes. Footsteps outside."], [25.78, "a3"], [29.52, "p3"], [30.8, "a3b"], [32.79, "Evening. Crickets."], [34.69, "a4"], [37.93, "p4"], [39.09, "a4b"], [40.38, "A phone rings."], [43.48, "Birds. Morning again."], [45.68, "a5"], [49.49, "a5b"], [51.94, "p5"], [53.4, "a5c"]];
+  const audio = $("audio"), play = $("play"), bar = $("bar"), toggle = $("toggle"), caption = $("caption"), label = play.querySelector(".lab");
+  const lines = new Map([...document.querySelectorAll("[data-a]")].map(n => [n.dataset.a, n]));
+  const words = n => [...n.childNodes].filter(c => c.nodeType === 3).map(c => c.data).join("").trim();
+  let shown = -1, follow = true, timer = 0;
+
+  const paint = () => {
+    let now = -1; cues.forEach((c, i) => { if (audio.currentTime >= c[0] - .08) now = i; });
+    if (now === shown) return;
+    if (now < shown) lines.forEach(n => n.classList.remove("on"));
+    for (let i = 0; i <= now; i++) lines.get(cues[i][1])?.classList.add("on");
+    shown = now; if (now < 0) return;
+    const line = lines.get(cues[now][1]);
+    caption.textContent = line ? (line.classList.contains("p") ? "You: " : "") + words(line) : `[${cues[now][1]}]`;
+    if (line && follow && !calm && !document.hidden) { line.closest(".m").scrollIntoView({ block: "center", behavior: "smooth" }); }
   };
+  const failed = e => {
+    if (e?.name === "AbortError") return; // paused before it got going
+    stop(); bar.hidden = true; root.classList.remove("barred"); $("play-note").textContent = "The sound didn’t load. The whole day is written out below."; };
+  const stop = () => { clearInterval(timer); root.classList.remove("playing"); toggle.textContent = label.textContent = "Keep playing"; };
+  const go = () => { if (audio.ended) { audio.currentTime = 0; shown = -1; lines.forEach(n => n.classList.remove("on")); } follow = true; audio.play().catch(failed); };
 
-  const empty = () => { const h = el("div", "hint"); h.append("Go on.", el("br"), "Ask it something."); slot.replaceChildren(h); undo.hidden = true; press(null); };
-
-  const colour = (node, text) => {
-    // Strings, numbers and declaration words, added as text nodes.
-    const re = /("(?:[^"\\]|\\.)*")|\b(widget|source|state|let|for|in|at|meta|onTap|every|persist|json)\b|\b(\d+(?:x\d+|s)?)\b/g;
-    let i = 0, m; node.replaceChildren();
-    while ((m = re.exec(text))) { node.append(text.slice(i, m.index), el("span", m[1] ? "s" : m[2] ? "k" : "n", m[0])); i = re.lastIndex; }
-    node.append(text.slice(i));
-  };
-  const showFile = async name => {
-    if (!sources[name]) { try { const r = await fetch(`/widgets/${name}.owl`); if (!r.ok) return; sources[name] = (await r.text()).trimEnd(); } catch { return; } }
-    if (last !== name && pending !== name) return;
-    colour($("file-code"), sources[name]); $("file-name").textContent = `${name}.owl`; $("file-link").href = `/widgets/${name}.owl`;
-  };
-
-  const ask = name => {
-    const a = asks[name]; pending = name; press(name);
-    $("sheet-title").textContent = `Allow “${name}”?`; $("sheet-why").textContent = a.why;
-    $("sheet-list").textContent = a.list; $("sheet-list").hidden = !a.list; sheet.hidden = false; showFile(name);
-    say(`The phone is asking whether to allow ${name}.`);
-    $("allow").focus({ preventScroll: true });
-    const box = $("device").getBoundingClientRect();
-    if (box.bottom > innerHeight + 60) $("device").scrollIntoView({ block: "end", behavior: still ? "auto" : "smooth" });
-  };
-  const close = () => { sheet.hidden = true; const b = buttons.find(b => b.dataset.ask === pending); pending = null; return b; };
-
-  buttons.forEach(b => b.addEventListener("click", () => ask(b.dataset.ask)));
-  $("allow").addEventListener("click", () => {
-    const name = pending; close(); last = name;
-    const land = () => {
-      if (last !== name || pending) return;
-      const t = tiles[name](); slot.replaceChildren(t); undo.hidden = false; say(asks[name].done);
-      undo.focus({ preventScroll: true });
-    };
-    if (still) return land();
-    const glove = $("press"); glove.classList.remove("go"); void glove.offsetWidth; glove.classList.add("go"); setTimeout(land, 470);
+  audio.addEventListener("play", () => {
+    root.classList.add("playing", "barred"); bar.hidden = false; toggle.textContent = "Pause"; label.textContent = "Pause";
+    clearInterval(timer); timer = setInterval(paint, 80); paint();
   });
-  $("deny").addEventListener("click", () => { const b = close(); if (last) press(last); else empty(); say("Not allowed. Nothing changed."); b?.focus({ preventScroll: true }); });
-  undo.addEventListener("click", () => { const b = buttons.find(b => b.dataset.ask === last); last = null; empty(); say("Undone. The file is gone."); b?.focus({ preventScroll: true }); });
+  audio.addEventListener("pause", () => { if (!audio.ended) stop(); });
+  audio.addEventListener("ended", () => {
+    stop(); toggle.textContent = label.textContent = "Play it again"; caption.replaceChildren("That’s one day. ", Object.assign(el("a", "", "I want one"), { href: "#ask" }));
+  });
+  audio.addEventListener("error", failed);
+  const flip = () => audio.paused ? go() : audio.pause();
+  play.addEventListener("click", flip); toggle.addEventListener("click", flip);
+  // If someone scrolls on their own, stop moving the page for them.
+  ["wheel", "touchmove"].forEach(t => addEventListener(t, () => { follow = false; }, { passive: true }));
+  addEventListener("keydown", e => { if (/^(Arrow|Page|Home|End|Tab)/.test(e.key)) follow = false; });
+  if ("mediaSession" in navigator && "MediaMetadata" in window) {
+    navigator.mediaSession.metadata = new MediaMetadata({ title: "A day with OpenThumb", artist: "OpenThumb", artwork: [{ src: "/img/icon.png", sizes: "512x512", type: "image/png" }] });
+    navigator.mediaSession.setActionHandler("play", go); navigator.mediaSession.setActionHandler("pause", () => audio.pause());
+  }
 
-  colour($("file-code"), sources.promises);
-  empty();
-
-  // The answer goes to Dave's Google Form. The form insists on an email, so a skipped one is marked as such.
+  // Sign-ups go to Dave's Google Form. The email is sent first, so it's kept even if the question is skipped.
   const EMAIL = "entry.495024765", JOB = "entry.1096117255", FROM = "entry.2018671413";
-  document.querySelectorAll("form.job").forEach(form => {
-    const job = form.elements[JOB], mail = form.elements[EMAIL], err = form.querySelector(".err"), send = form.querySelector(".btn");
-    mail.required = false;
-    const wake = () => form.classList.toggle("on", form.classList.contains("on") || !!job.value.trim());
-    job.addEventListener("input", wake); wake();
-    form.querySelectorAll(".chips button").forEach(b => b.addEventListener("click", () => { job.value = b.textContent; wake(); job.focus(); }));
-    form.addEventListener("submit", async e => {
-      e.preventDefault();
-      const text = job.value.trim(), email = mail.value.trim();
-      if (!text) { err.textContent = "Type something first. One sentence is plenty."; err.hidden = false; job.focus(); return; }
+  const post = (form, email, text) => fetch(form.action, { method: "POST", mode: "no-cors", body: new URLSearchParams({ [JOB]: text, [EMAIL]: email, [FROM]: "Sent from getopenthumb.com" }) });
+  const forms = [...document.querySelectorAll("form.join")];
+
+  const thanks = (box, big, small) => { box.replaceChildren(el("strong", "", big), el("p", "", small)); box.focus({ preventScroll: true }); };
+  const joined = (form, email) => {
+    const box = el("div", "done"); box.tabIndex = -1; box.setAttribute("role", "group"); box.setAttribute("aria-label", "You’re on the list");
+    const ask = el("form", "tell"), name = el("label", "", "What should it do for you first?"), area = el("textarea"), send = el("button", "btn", "Tell Dave"), err = el("p", "err");
+    area.id = "first"; name.htmlFor = "first"; area.maxLength = 1000; area.placeholder = "Tell me who I still owe a call."; send.type = "submit"; err.setAttribute("role", "alert"); err.hidden = true; ask.noValidate = true;
+    ask.append(name, area, send, err, el("p", "note", "Skip it if you want. You’re already on the list."));
+    ask.addEventListener("submit", async e => {
+      e.preventDefault(); const text = area.value.trim();
+      if (!text) { err.textContent = "Type something first. One sentence is plenty."; err.hidden = false; area.focus(); return; }
       err.hidden = true; send.disabled = true;
-      try {
-        await fetch(form.action, { method: "POST", mode: "no-cors", body: new URLSearchParams({ [JOB]: text, [EMAIL]: email || "no-email@getopenthumb.com", [FROM]: "Sent from getopenthumb.com" }) });
-      } catch {
-        send.disabled = false; err.textContent = "That didn’t send. Your words are still here, so try again."; err.hidden = false; return;
-      }
-      const done = el("div", "done"), pic = el("img"), words = el("div"), p = el("p", "", email ? "I read every one. I’ll write back if I try it. " : "I read every one. If I try it, it’ll be in the build diary. "), a = el("a", "", "Post it in public too");
-      pic.src = "/img/thumb-up.webp"; pic.alt = ""; pic.width = 446; pic.height = 560;
-      a.href = `https://github.com/davidsilvasmith/openthumb/issues/new?template=job.yml&title=${encodeURIComponent(text.slice(0, 80))}&want=${encodeURIComponent(text)}`;
-      p.append(a, " if you want other people to add to it."); words.append(el("strong", "", "Got it."), p);
-      done.append(pic, words); done.tabIndex = -1; done.setAttribute("role", "status"); form.replaceWith(done); done.focus({ preventScroll: true });
+      try { await post(form, email, text); } catch { send.disabled = false; err.textContent = "That didn’t send. Your words are still here, so try again."; err.hidden = false; return; }
+      thanks(box, "Got it.", "I read every one.");
+    });
+    box.append(el("strong", "", "You’re on the list."), ask); form.replaceWith(box); box.focus({ preventScroll: true });
+    forms.filter(f => f !== form && f.isConnected).forEach(f => { const d = el("div", "done"); d.append(el("strong", "", "You’re on the list."), el("p", "", "I’ll email you when it’s ready.")); f.replaceWith(d); });
+  };
+  forms.forEach(form => {
+    const mail = form.elements[EMAIL], err = form.querySelector(".err"), send = form.querySelector(".btn");
+    form.noValidate = true;
+    form.addEventListener("submit", async e => {
+      e.preventDefault(); mail.value = mail.value.trim();
+      if (!mail.value || !mail.checkValidity()) { err.textContent = mail.value ? "That email doesn’t look right." : "Type your email first."; err.hidden = false; mail.setAttribute("aria-invalid", "true"); mail.focus(); return; }
+      err.hidden = true; mail.removeAttribute("aria-invalid"); send.disabled = true;
+      try { await post(form, mail.value, "I want one (signed up, no answer yet)"); } catch { send.disabled = false; err.textContent = "That didn’t send. Try again."; err.hidden = false; return; }
+      joined(form, mail.value);
     });
   });
 }

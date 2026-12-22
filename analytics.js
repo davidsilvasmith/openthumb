@@ -103,7 +103,7 @@
   panel.id = "ot-analytics";
   panel.setAttribute("aria-label", "Analytics choice");
   panel.hidden = true;
-  panel.appendChild(el("p", "", "Can I count page views with Google Analytics? Only if you say yes. No ads, no tracking across other sites, and nothing from the answer box. Until you choose, nothing is sent to Google."));
+  panel.appendChild(el("p", "", "Can I count page views with Google Analytics? Only if you say yes. No ads, no tracking across other sites, and nothing you type here. Until you choose, nothing is sent to Google."));
   if (gpc) panel.appendChild(el("p", "", "Your browser’s Global Privacy Control is on, so analytics stays off."));
   var row = el("div", "ot-row");
   var yes = el("button", "ot-yes", "Allow analytics");
