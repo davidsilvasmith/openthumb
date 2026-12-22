@@ -82,9 +82,8 @@ def talk(lines, cls=""):
 
 FOOT = """<footer>
   <div class="wrap">
-    <nav aria-label="Footer">""" + "".join(f'<a href="/{p}/">{n}</a>' for p, n in MENU) + """<a href="/diary/">What works today</a><a href="https://github.com/davidsilvasmith/openthumb">This site’s code</a><a href="/privacy/">Privacy</a></nav>
-    <p>OpenThumb is my own project, built on <a href="https://omamobile.org">Omamobile</a>. Thank you to <a href="https://github.com/derekross">Derek Ross</a>, who leads it, to <a href="https://github.com/adrienlacombe">Adrien Lacombe</a> for work on this Pixel, and to everyone who contributes. OpenClaw is its own project and has nothing to do with this one.</p>
-    <p>The pictures and voices were <a href="https://github.com/davidsilvasmith/openthumb#credits">made with AI</a>.</p>
+    <nav aria-label="Footer">""" + "".join(f'<a href="/{p}/">{n}</a>' for p, n in MENU) + """<a href="/diary/">What works today</a><a href="/privacy/">Privacy</a></nav>
+    <p>OpenThumb is a project by <a href="https://amplifylabsai.com/">Amplify Labs AI</a>, built on <a href="https://omamobile.org">Omamobile</a>. Thank you to <a href="https://github.com/derekross">Derek Ross</a>, who leads it, to <a href="https://github.com/adrienlacombe">Adrien Lacombe</a> for work on this Pixel, and to everyone who contributes. OpenClaw is its own project and has nothing to do with this one.</p>
   </div>
 </footer>
 </body>
