@@ -158,16 +158,18 @@ page("", "OpenThumb: put your agent in your pocket and just talk",
 </section>
 <section class="says"><div class="wrap"><h2>What you’ll hear it say</h2><ul>{says}</ul></div></section>
 <section class="split office"><div class="wrap">
-  <div><h2>Keep your computer. This goes with you.</h2><p class="lead">OpenThumb doesn’t replace what you run at home. Say it out loud on the sidewalk, and your computer at home does the heavy lifting.</p></div>
+  <div><h2>Your computer works the way you want. Why doesn’t your phone?</h2><p class="lead">On an iPhone or an Android, you get what they give you. Don’t like it? Wait a few years. On this one, say what’s bugging you and it changes.</p><p>It’s a separate phone. Your computer stays just how you like it, and the big jobs can still go there.</p></div>
   <img src="/img/office.webp" srcset="/img/office-phone.webp 900w, /img/office.webp 1920w" sizes="(max-width:1023px) 100vw, 55vw" width="1920" height="1087" loading="lazy" alt="A dark home office at night. The chair is empty, the door is open, and a small computer on the desk still has its red light on.">
 </div></section>
 <section class="you"><div class="wrap"><h2>You put OpenClaw to work while everyone else was still reading about it.</h2><p class="lead">That’s who I want to have this phone first.</p></div></section>
 <section class="own"><div class="wrap"><h2>It knows a lot about you. So it belongs to you.</h2>
   <div><p class="lead">You decide what it hears and what it remembers. The big stuff waits for your thumb.</p>
   <p>It’s a Linux phone, built on Omamobile, which is open source. <a href="https://github.com/omamobile/omamobile">Read the code</a>, change it, break it, fix it. You know how this goes.</p></div></div></section>""",
-     end=last("home", extra="""<div class="me"><img src="/img/dave.webp" alt="Dave Silva Smith" width="280" height="280" loading="lazy"><h3>I’m Dave.</h3>
-  <p>I ran the <a href="https://luma.com/cdp5mznv">OpenClaw meetup in Lansing, Michigan</a> in March 2026, and I talked to my agent through Telegram and WhatsApp.</p>
-  <p>My agent runs on a computer at home and gets a lot done without me. The part I still want is having it with me. So I’m building the phone.</p></div>"""))
+     end=last("home", extra="""<div class="me"><img src="/img/dave.webp" alt="Dave Silva Smith" width="280" height="280" loading="lazy"><h3>I’m Dave. My computer works great. My phone drives me nuts.</h3>
+  <p>I’m stuck on an iPhone I hate. People I talk to on Android don’t like theirs either, and they’re stuck too.</p>
+  <p>Every day something about it annoys me, and I can’t do a thing about it. I waited four years for photo sync to work the way I wanted. Me and probably millions of other people. That’s ridiculous.</p>
+  <p>So I’m building a phone I can change.</p>
+  <p>I ran the <a href="https://luma.com/cdp5mznv">OpenClaw meetup in Lansing, Michigan</a> in March 2026. If you were there, hi again.</p></div>"""))
 
 # ---------------------------------------------------------------- people
 HEAR = "Hear it"

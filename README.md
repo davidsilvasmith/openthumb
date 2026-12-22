@@ -2,7 +2,7 @@
 
 Tired of texting your agent? Put it in your pocket and just talk.
 
-OpenThumb is a phone I'm building with an assistant that goes where you go. It works alongside whatever you run at home. **[Hear a day with it](https://getopenthumb.com/#day)**, or see [what works today](https://getopenthumb.com/diary/#works).
+OpenThumb is a phone I'm building with an assistant that goes where you go. Don't like how something works? Say so, and it changes. It's a separate phone, so your computer stays just how you like it. **[Hear a day with it](https://getopenthumb.com/#day)**, or see [what works today](https://getopenthumb.com/diary/#works).
 
 This repo is the website. Plain HTML, CSS and JavaScript, served by GitHub Pages from `main`. The phone work happens in [Omamobile](https://omamobile.org), led by Derek Ross.
 
