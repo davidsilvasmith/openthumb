@@ -1,5 +1,5 @@
-name: Give it a job
-description: One thing you'd make your phone do.
+name: What should your phone be handling?
+description: One thing you wish your phone did for you.
 labels: ["request"]
 body:
   - type: markdown
@@ -8,8 +8,8 @@ body:
   - type: textarea
     id: want
     attributes:
-      label: What would you make your phone do?
-      placeholder: "When I plug it in at night, hide everything but my alarm."
+      label: What should your phone be handling for you?
+      placeholder: "Turn my voicemails into a list of who's waiting on me."
     validations:
       required: true
   - type: textarea

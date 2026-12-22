@@ -5,13 +5,13 @@
   // Permission text follows what Omamobile's compiler reports for each file.
   const asks = {
     promises: { why: "It reads this file:", list: "~/promises.json", done: "Your promises are on the home screen." },
-    torch: { why: "It uses:", list: "the flashlight, vibration", done: "The flashlight button is on the home screen. Tap it." },
-    tea: { why: "It runs no commands, reads no files and stays offline.", list: "", done: "The tea timer is on the home screen. Tap it to start." }
+    projects: { why: "It reads this file:", list: "~/projects.json", done: "Your projects are on the home screen." },
+    person: { why: "It reads this file:", list: "~/people.json", done: "The next person to call is on the home screen." }
   };
   const slot = $("slot"), sheet = $("sheet"), undo = $("undo"), buttons = [...document.querySelectorAll("button.ask")];
   const sources = { promises: $("file-code").textContent };
   const still = matchMedia("(prefers-reduced-motion:reduce)").matches;
-  let pending = null, last = null, timer = 0;
+  let pending = null, last = null;
 
   const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
   const say = text => { $("say").textContent = text; };
@@ -25,27 +25,21 @@
       }
       return t;
     },
-    torch() {
-      const t = el("button", "tile torch land"), label = el("span", "big", "Light");
-      t.type = "button"; t.append(label); t.setAttribute("aria-pressed", "false");
-      t.onclick = () => { const on = t.classList.toggle("on"); label.textContent = on ? "Off" : "Light"; t.setAttribute("aria-pressed", String(on)); };
+    projects() {
+      const t = el("div", "tile land"); t.append(el("small", "", "Projects"));
+      for (const [name, next] of [["Kitchen", "Pick the tile"], ["Spring meetup", "Book the room"], ["Taxes", "Find the 1099s"]]) {
+        const r = el("span", "item", name); r.append(el("b", "", `Next: ${next}`)); t.append(r);
+      }
       return t;
     },
-    tea() {
-      const t = el("button", "tile tea land"), time = el("span", "big", "Start"), meter = el("span", "meter"), fill = el("i");
-      let end = 0; t.type = "button"; meter.append(fill); t.append(el("small", "", "Tea"), time, meter);
-      const draw = () => {
-        const left = Math.max(0, Math.ceil((end - Date.now()) / 1000));
-        time.textContent = left ? `${Math.floor(left / 60)}m ${left % 60}s` : "Start";
-        fill.style.width = `${left / 2.4}%`;
-        if (!left) { clearInterval(timer); if (end) { end = 0; say("Tea. Four minutes. Go."); } }
-      };
-      t.onclick = () => { clearInterval(timer); end = end ? 0 : Date.now() + 240000; if (end) timer = setInterval(draw, 250); draw(); };
+    person() {
+      const t = el("div", "tile land");
+      t.append(el("small", "", "Call next"), el("span", "who", "Alex"), el("span", "", "Fixing the deck"), el("span", "item", "Last talked: Tuesday"), el("b", "", "You owe: a yes or no on the estimate"));
       return t;
     }
   };
 
-  const empty = () => { clearInterval(timer); const h = el("div", "hint"); h.append("Empty.", el("br"), "Go on, complain."); slot.replaceChildren(h); undo.hidden = true; press(null); };
+  const empty = () => { const h = el("div", "hint"); h.append("Go on.", el("br"), "Ask it something."); slot.replaceChildren(h); undo.hidden = true; press(null); };
 
   const colour = (node, text) => {
     // Strings, numbers and declaration words, added as text nodes.
@@ -73,11 +67,11 @@
 
   buttons.forEach(b => b.addEventListener("click", () => ask(b.dataset.ask)));
   $("allow").addEventListener("click", () => {
-    const name = pending; close(); last = name; clearInterval(timer);
+    const name = pending; close(); last = name;
     const land = () => {
       if (last !== name || pending) return;
       const t = tiles[name](); slot.replaceChildren(t); undo.hidden = false; say(asks[name].done);
-      (t.matches("button") ? t : undo).focus({ preventScroll: true });
+      undo.focus({ preventScroll: true });
     };
     if (still) return land();
     const glove = $("press"); glove.classList.remove("go"); void glove.offsetWidth; glove.classList.add("go"); setTimeout(land, 470);
@@ -99,7 +93,7 @@
     form.addEventListener("submit", async e => {
       e.preventDefault();
       const text = job.value.trim(), email = mail.value.trim();
-      if (!text) { err.textContent = "Give it something to do first."; err.hidden = false; job.focus(); return; }
+      if (!text) { err.textContent = "Type something first. One sentence is plenty."; err.hidden = false; job.focus(); return; }
       err.hidden = true; send.disabled = true;
       try {
         await fetch(form.action, { method: "POST", mode: "no-cors", body: new URLSearchParams({ [JOB]: text, [EMAIL]: email || "no-email@getopenthumb.com", [FROM]: "Sent from getopenthumb.com" }) });
@@ -107,9 +101,9 @@
         send.disabled = false; err.textContent = "That didn’t send. Your words are still here, so try again."; err.hidden = false; return;
       }
       const done = el("div", "done"), pic = el("img"), words = el("div"), p = el("p", "", email ? "I read every one. I’ll write back if I try it. " : "I read every one. If I try it, it’ll be in the build diary. "), a = el("a", "", "Post it in public too");
-      pic.src = "/img/thumb.webp"; pic.alt = ""; pic.width = 520; pic.height = 678;
+      pic.src = "/img/thumb-up.webp"; pic.alt = ""; pic.width = 446; pic.height = 560;
       a.href = `https://github.com/davidsilvasmith/openthumb/issues/new?template=job.yml&title=${encodeURIComponent(text.slice(0, 80))}&want=${encodeURIComponent(text)}`;
-      p.append(a, " if you want other people to pile on."); words.append(el("strong", "", "It’s on the bench."), p);
+      p.append(a, " if you want other people to add to it."); words.append(el("strong", "", "Got it."), p);
       done.append(pic, words); done.tabIndex = -1; done.setAttribute("role", "status"); form.replaceWith(done); done.focus({ preventScroll: true });
     });
   });

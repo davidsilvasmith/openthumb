@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>OpenThumb: a phone your agent can change</title>
-<meta name="description" content="OpenClaw is for your computer. OpenThumb is for your phone. It’s a Linux phone I’m building so an agent can change the phone itself. What would you make yours do?">
+<title>OpenThumb: a phone with people, tasks and projects built in</title>
+<meta name="description" content="Your phone knows who called. It has no idea what you promised them. OpenClaw is for your computer. I’m building OpenThumb for your phone.">
 <link rel="canonical" href="https://getopenthumb.com/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://getopenthumb.com/">
-<meta property="og:title" content="Your phone won’t let your agent change it. I’m building one that will.">
-<meta property="og:description" content="OpenClaw is for your computer. OpenThumb is for your phone. What would you make yours do?">
+<meta property="og:title" content="Your phone knows who called. It has no idea what you promised them.">
+<meta property="og:description" content="OpenClaw is for your computer. I’m building OpenThumb for your phone. What should yours be handling for you?">
 <meta property="og:image" content="https://getopenthumb.com/img/share.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A beat-up work glove with a red thumb, hands on its hips, standing next to a phone.">
+<meta property="og:image:alt" content="A hand in a sleek black glove points its glossy red thumb at a slim black phone.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#7cbb99">
+<meta name="theme-color" content="#b7dac8">
 <link rel="icon" href="/img/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/img/apple.png">
-<link rel="preload" href="/fonts/londrina.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/site.css">
 <script>document.documentElement.classList.add("js")</script>
 <script defer src="/site.js"></script>
@@ -27,35 +27,48 @@
 
 <div class="hero">
   <picture>
-    <source media="(max-width:899px)" srcset="/img/hero-phone.webp" width="900" height="988">
-    <img class="art" src="/img/hero.webp" width="1920" height="1087" fetchpriority="high" alt="A beat-up work glove with a red thumb stands on two fingers with its hands on its hips, unimpressed, next to a phone covered in chunky app tiles.">
+    <source media="(max-width:899px)" srcset="/img/hero-phone.webp" width="900" height="745">
+    <img class="art" src="/img/hero.webp" width="1920" height="1087" fetchpriority="high" alt="A hand in a sleek black glove, thumb dipped in glossy red, points its thumb at a slim black phone.">
   </picture>
   <header class="wrap top">
     <a class="brand" href="/">OpenThumb</a>
     <nav aria-label="Main"><a href="#try">Try it</a><a href="#works">What works</a><a href="/diary/">Build diary</a></nav>
   </header>
   <div class="wrap pitch">
-    <h1><span>Your phone won’t let your agent change it.</span> <span>I’m building one that will.</span></h1>
-    <p class="lead">OpenClaw is for your computer. OpenThumb is for your phone.</p>
+    <h1><span>Your phone knows who called.</span> <span>It has no idea what you promised them.</span></h1>
+    <p class="lead">OpenClaw is for your computer. I’m building OpenThumb for your phone, with people, tasks and projects built in.</p>
     <form class="job" action="https://docs.google.com/forms/d/e/1FAIpQLSdSu2fDvBdELVkYpnv1FsP7Asqjum_5kDo0Yf93szemLbvY4g/formResponse" method="post" target="_blank">
-      <label for="job1">What would you make your phone do?</label>
-      <textarea id="job1" name="entry.1096117255" rows="2" required maxlength="1000" placeholder="When I plug it in at night, hide everything but my alarm."></textarea>
+      <label for="job1">What should your phone be handling for you?</label>
+      <textarea id="job1" name="entry.1096117255" rows="2" required maxlength="1000" placeholder="Turn my voicemails into a list of who’s waiting on me."></textarea>
       <div class="mail"><label for="mail1">Your email, if you want to hear back<noscript> (Google’s form needs one)</noscript></label><input id="mail1" type="email" name="entry.495024765" autocomplete="email" required></div>
-      <button class="btn" type="submit">Give it the job</button>
+      <button class="btn" type="submit">Tell Dave</button>
       <p class="err" role="alert" hidden></p>
     </form>
   </div>
 </div>
 
+<section class="chat">
+  <div class="wrap">
+    <img src="/img/hold.webp" width="1000" height="973" loading="lazy" alt="The gloved hand holds the phone, red thumb over the screen.">
+    <div>
+      <h2>My agent was one more chat on my phone.</h2>
+      <p>I talked to OpenClaw through Telegram and WhatsApp. The phone around it is the personal part. It has my contacts, texts, calls and voicemails.</p>
+      <p>My tasks and projects aren’t even in there. They’re in spreadsheets, and using a spreadsheet on a phone is terrible.</p>
+      <p class="lead">I don’t want another app for this. I want people, tasks, projects and messages to be part of the phone, like the dialer is.</p>
+      <p>OpenClaw has its own phone app now, and I haven’t used it. If it already does this for you, tell me.</p>
+    </div>
+  </div>
+</section>
+
 <section class="try" id="try">
   <div class="wrap">
     <div class="intro">
-      <h2>What if every time your phone annoyed you, you could just tell it to change?</h2>
-      <p class="lead">Pick a complaint. See what the fix wants to touch, then say yes or no.</p>
+      <h2>What if it kept track of all that for you?</h2>
+      <p class="lead">Ask it something. See what it wants to read, then say yes or no.</p>
       <div class="gripes">
-        <button class="ask" type="button" data-ask="promises" aria-pressed="false">I keep forgetting what I promised people.</button>
-        <button class="ask" type="button" data-ask="torch" aria-pressed="false">I can never find the flashlight.</button>
-        <button class="ask" type="button" data-ask="tea" aria-pressed="false">I ruin my tea every single time.</button>
+        <button class="ask" type="button" data-ask="promises" aria-pressed="false">What did I promise people?</button>
+        <button class="ask" type="button" data-ask="projects" aria-pressed="false">Where are my projects?</button>
+        <button class="ask" type="button" data-ask="person" aria-pressed="false">Who do I need to call?</button>
       </div>
       <p class="nojs">This part needs JavaScript. The files it uses are below either way.</p>
     </div>
@@ -64,7 +77,7 @@
         <div class="screen">
           <span class="cam"></span>
           <div class="clock" aria-hidden="true">9:41</div>
-          <div class="slot" id="slot"><div class="hint">Empty.<br>Go on, complain.</div></div>
+          <div class="slot" id="slot"><div class="hint">Go on.<br>Ask it something.</div></div>
           <div class="apps" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
           <div class="sheet" id="sheet" role="group" aria-labelledby="sheet-title" hidden>
             <strong id="sheet-title"></strong>
@@ -75,12 +88,12 @@
           </div>
         </div>
       </div>
-      <img class="press" id="press" src="/img/thumb.webp" alt="" width="520" height="678" loading="lazy">
+      <img class="press" id="press" src="/img/thumb.webp" alt="" width="640" height="510" loading="lazy">
       <div class="tag"><span>Simulation</span><button type="button" id="undo" hidden>Undo that</button></div>
       <p class="skip" id="say" role="status"></p>
     </div>
     <div class="file">
-      <h3>The whole change is one small file.</h3>
+      <h3>Each of those is one small file.</h3>
       <div class="code">
         <header><span id="file-name">promises.owl</span><a id="file-link" href="/widgets/promises.owl" download>Download</a></header>
         <pre tabindex="0" aria-label="Widget source code"><code id="file-code">widget "promises" {
@@ -104,6 +117,7 @@
         <li><b>It asks first.</b> The phone lists every command, file and web address in the file. If that list changes, it asks again.</li>
         <li><b>It isn’t a sandbox.</b> Anything you allow runs as you. Read the list, same as any script.</li>
         <li><b>Undo means delete the file.</b> The rest of the phone stays put.</li>
+        <li><b>The hard part comes next.</b> These files show a list. Your agent still has to build that list from your calls and texts, and I haven’t built that yet.</li>
         <li><b>The files are real. The phone up there isn’t.</b> All three compile in <a href="https://omamobile.org">Omamobile</a>, which mine is built on. I haven’t had an agent write one on my own phone yet. Touch comes first.</li>
       </ul>
     </div>
@@ -111,13 +125,12 @@
 </section>
 
 <section class="open" id="works">
-  <img class="wide" src="/img/pry.webp" width="1100" height="622" loading="lazy" alt="The glove levers the glass off a phone with a small rusty crowbar. Light and wires spill out, and a tiny padlock lies broken on the bench.">
   <div class="wrap">
-    <h2>I got it open. Here’s where it really is.</h2>
+    <h2>Here’s where it really is.</h2>
     <div class="state">
       <div><h3>Works in tests</h3><ul><li>Linux on the phone’s own screen</li><li>Restarting with its setup intact</li><li>Wi-Fi, including after sleep</li><li>A Bluetooth headset</li><li>A few basic Android apps</li></ul></div>
       <div><h3>Working on it</h3><ul><li>Touch that responds like a phone should. Yes, on a phone called OpenThumb</li><li>Battery life off the charger</li><li>An agent making a change on this phone</li></ul></div>
-      <div><h3>Not yet</h3><ul><li>Calls, texts and mobile data</li><li>The camera</li><li>Being anyone’s only phone</li></ul></div>
+      <div><h3>Not yet</h3><ul><li>People, tasks and projects, built in</li><li>Calls, texts and mobile data</li><li>The camera</li><li>Being anyone’s only phone</li></ul></div>
     </div>
     <p class="when">Checked December 21, 2026.</p>
   </div>
@@ -139,29 +152,17 @@
   </div>
 </section>
 
-<section class="why">
-  <div class="wrap">
-    <img src="/img/rip.webp" width="1100" height="622" loading="lazy" alt="The glove yanks a blue app tile off a phone, trailing springs and wires.">
-    <div>
-      <h2>Why not just use the OpenClaw app?</h2>
-      <p>You should. It’s free, it’s good, and it runs on the phone in your pocket. It lets you <b>talk to your agent</b> from your phone. On Android it can read notifications and search your texts, if you let it.</p>
-      <p>OpenThumb is for letting your agent <b>change the phone</b>. The home screen comes first. Buttons, the lock screen and how it behaves come after. It’s Linux underneath, so no app store gets a vote.</p>
-      <p>Already doing this with a rooted Android and Tasker? Tell me where it stops working. That’s the part I want to build.</p>
-    </div>
-  </div>
-</section>
-
 <section class="last" id="ask">
   <div class="wrap">
     <div>
-      <h2>So what do you want done?</h2>
-      <p class="lead">One sentence is plenty. Once touch works, I’ll pick one a week, try it on the real phone and show you what happened. If it breaks, you get to see that too.</p>
+      <h2>What should your phone be handling for you?</h2>
+      <p class="lead">One sentence is plenty. Your answers decide what I build first. Once touch works, I’ll pick one a week, try it on the real phone and show you what happened, even if it breaks.</p>
       <form class="job" action="https://docs.google.com/forms/d/e/1FAIpQLSdSu2fDvBdELVkYpnv1FsP7Asqjum_5kDo0Yf93szemLbvY4g/formResponse" method="post" target="_blank">
-        <label for="job2">What would you make your phone do?</label>
+        <label for="job2">I wish my phone would…</label>
         <textarea id="job2" name="entry.1096117255" rows="3" required maxlength="1000"></textarea>
-        <div class="chips"><span>Stuck? Steal one:</span><button type="button">Bigger buttons after 9 p.m.</button><button type="button">Only music when I’m running</button><button type="button">Hold the power button to log an idea</button></div>
+        <div class="chips"><span>Stuck? Steal one:</span><button type="button">Tell me who’s waiting on me</button><button type="button">Put everything about one client in one place</button><button type="button">Turn voicemails into tasks</button></div>
         <div class="mail"><label for="mail2">Your email, if you want to hear back<noscript> (Google’s form needs one)</noscript></label><input id="mail2" type="email" name="entry.495024765" autocomplete="email" required></div>
-        <button class="btn" type="submit">Give it the job</button>
+        <button class="btn" type="submit">Tell Dave</button>
         <p class="err" role="alert" hidden></p>
       </form>
       <p class="small">It comes straight to me. Rather ask in public? <a href="https://github.com/davidsilvasmith/openthumb/issues/new?template=job.yml">Post it on GitHub</a>.</p>
@@ -171,7 +172,7 @@
       <h3>I’m Dave.</h3>
       <p>I organized the <a href="https://luma.com/cdp5mznv">OpenClaw meetup in Lansing, Michigan</a> in March. When something bugs me on my Linux computer, I ask AI to change it. I want a phone that works like that.</p>
       <h3>Want one?</h3>
-      <p>Nothing is for sale yet. When calls, touch and battery hold up, I’ll set up a few by hand for people who gave it a job. The plan is $2,000 for a phone I’ve prepared and tested, plus my help making it yours. The software is free, and you can <a href="https://omamobile.org">install it yourself</a>.</p>
+      <p>Nothing is for sale yet. When calls, touch and battery hold up, I’ll set up a few by hand for people who answered. The plan is $2,000 for a phone I’ve prepared and tested, plus my help making it yours. The software is free, and you can <a href="https://omamobile.org">install it yourself</a>.</p>
     </div>
   </div>
 </section>
