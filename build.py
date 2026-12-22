@@ -5,7 +5,7 @@ The words for the feature pages live in this file. The diary, privacy and 404 pa
 own words between <main> and </main>; this only refreshes the header and footer around them."""
 import html, json, pathlib, re
 
-V = "5"
+V = "6"
 ROOT = pathlib.Path(__file__).parent
 CUES = json.loads((ROOT / "audio/cues.json").read_text())
 FORM = "https://docs.google.com/forms/d/e/1FAIpQLSdSu2fDvBdELVkYpnv1FsP7Asqjum_5kDo0Yf93szemLbvY4g/formResponse"
@@ -26,7 +26,7 @@ def head(title, desc, path, extra=""):
 <meta property="og:url" content="{url}">
 <meta property="og:title" content="{html.escape(title)}">
 <meta property="og:description" content="{html.escape(desc)}">
-<meta property="og:image" content="https://getopenthumb.com/img/share3.jpg">
+<meta property="og:image" content="https://getopenthumb.com/img/share4.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="A man’s hand slides a slim black phone into his pocket.">
 <meta name="twitter:card" content="summary_large_image">
@@ -36,7 +36,7 @@ def head(title, desc, path, extra=""):
 <link rel="stylesheet" href="/site.css?v={V}">
 <script>document.documentElement.classList.add("js")</script>
 <script defer src="/site.js?v={V}"></script>
-<script defer src="/analytics.js?v=2"></script>
+<script defer src="/analytics.js?v=3"></script>
 </head>"""
 
 
@@ -146,19 +146,19 @@ DAY = [
 day = "".join(f'<li class="m {c}"><div class="wrap"><p class="where">{w}</p>' + "".join(f'<p class="{k}" data-a="{i}">{t}</p>' for k, i, t in ls) + "</div></li>" for w, c, ls in DAY)
 says = "".join(f'<li><a href="/{p}/"><span>{n}</span><strong>{q}</strong></a></li>' for p, n, q in SAYS)
 
-page("", "OpenThumb: put your agent in your pocket and just talk",
-     "Tired of texting your agent? OpenThumb is a phone with an assistant that goes where you go. Hear a day with it in under a minute.",
-     hero("", "<span>Tired of texting your agent?</span> <span>Put it in your pocket and just talk.</span>",
-          "OpenThumb is a phone with an assistant that goes where you go. It knows your day, speaks up first and gets it done.",
+page("", "OpenThumb: the phone that works the way you want",
+     "On an iPhone or an Android, you get what they give you. Tell OpenThumb what’s bugging you and it changes. Hear a day with it in under a minute.",
+     hero("", "<span>Your computer works the way you want.</span> <span>Why doesn’t your phone?</span>",
+          "On an iPhone or an Android, you get what they give you. Don’t like it? Wait a few years. Tell OpenThumb what’s bugging you and it changes.",
           join(1, "home"), picture("hero", "A man slides a slim black phone into his pocket. He wears a steel watch and a black sweater, and a thin line of red light runs down the edge of the phone.")),
      f"""<section class="day" id="day" aria-labelledby="day-title">
-  <div class="wrap start"><h2 id="day-title">Put in your earbuds. Press play. Now put your phone in your pocket.</h2>
+  <div class="wrap start"><h2 id="day-title">Put it in your pocket and just talk.</h2><p class="lead">It knows your day, speaks up first and gets it done. Put in your earbuds, press play and try it.</p>
   {play("day", "Play the day", "56 seconds, sound on. A preview of a day with OpenThumb. Or just keep scrolling and read it.")}</div>
   <ol class="moments">{day}</ol>
 </section>
 <section class="says"><div class="wrap"><h2>What you’ll hear it say</h2><ul>{says}</ul></div></section>
 <section class="split office"><div class="wrap">
-  <div><h2>Your computer works the way you want. Why doesn’t your phone?</h2><p class="lead">On an iPhone or an Android, you get what they give you. Don’t like it? Wait a few years. On this one, say what’s bugging you and it changes.</p><p>It’s a separate phone. Your computer stays just how you like it, and the big jobs can still go there.</p></div>
+  <div><h2>Your computer’s perfect. Leave it alone.</h2><p class="lead">OpenThumb is a separate phone. Nothing changes at home, and the big jobs can still go there.</p></div>
   <img src="/img/office.webp" srcset="/img/office-phone.webp 900w, /img/office.webp 1920w" sizes="(max-width:1023px) 100vw, 55vw" width="1920" height="1087" loading="lazy" alt="A dark home office at night. The chair is empty, the door is open, and a small computer on the desk still has its red light on.">
 </div></section>
 <section class="you"><div class="wrap"><h2>You put OpenClaw to work while everyone else was still reading about it.</h2><p class="lead">That’s who I want to have this phone first.</p></div></section>

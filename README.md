@@ -1,6 +1,6 @@
 # OpenThumb
 
-Tired of texting your agent? Put it in your pocket and just talk.
+Your computer works the way you want. Why doesn't your phone?
 
 OpenThumb is a phone I'm building with an assistant that goes where you go. Don't like how something works? Say so, and it changes. It's a separate phone, so your computer stays just how you like it. **[Hear a day with it](https://getopenthumb.com/#day)**, or see [what works today](https://getopenthumb.com/diary/#works).
 

@@ -4,13 +4,6 @@
   const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
   const calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
 
-  // On phones the analytics question waits until the first screen is out of the way. See .athero in site.css.
-  const hero = document.querySelector(".hero");
-  if (hero) {
-    root.classList.add("athero");
-    new IntersectionObserver(([e]) => root.classList.toggle("athero", e.intersectionRatio > .35), { threshold: .35 }).observe(hero);
-  }
-
   // The recording on this page, if it has one. Each cue is [second it starts, line on the page] or [second, sound to caption].
   const audio = $("audio");
   if (audio) {
@@ -32,12 +25,12 @@
     };
     const failed = e => {
       if (e?.name === "AbortError") return; // paused before it got going
-      stop(); bar.hidden = true; root.classList.remove("barred"); $("play-note").textContent = "The sound didn’t load. Every word is written out below."; };
+      stop(); bar.hidden = true; $("play-note").textContent = "The sound didn’t load. Every word is written out below."; };
     const stop = () => { clearInterval(timer); root.classList.remove("playing"); toggle.textContent = label.textContent = "Keep playing"; };
     const go = () => { if (audio.ended) { audio.currentTime = 0; shown = -1; lines.forEach(n => n.classList.remove("on")); } follow = true; audio.play().catch(failed); };
 
     audio.addEventListener("play", () => {
-      root.classList.add("playing", "barred"); bar.hidden = false; toggle.textContent = "Pause"; label.textContent = "Pause";
+      root.classList.add("playing"); bar.hidden = false; toggle.textContent = "Pause"; label.textContent = "Pause";
       clearInterval(timer); timer = setInterval(paint, 80); paint();
     });
     audio.addEventListener("pause", () => { if (!audio.ended) stop(); });
