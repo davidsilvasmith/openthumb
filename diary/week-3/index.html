@@ -19,8 +19,9 @@
 <link rel="preload" href="/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/site.css?v=6">
 <script>document.documentElement.classList.add("js")</script>
-<script defer src="/site.js?v=6"></script>
+<script defer src="/site.js?v=7"></script>
 <script defer src="/analytics.js?v=3"></script>
+<style>.diary-capture .err{color:var(--deep)}@media(max-width:500px){.diary-capture .line{flex-direction:column}.diary-capture .line .btn{justify-content:center}}</style>
 </head>
 <body class="page">
 <a class="skip" href="#main">Skip to content</a>
@@ -49,8 +50,19 @@
 <p>I want to be able to say, “Keep this call on my AirPods until I tell you otherwise.” That’s the kind of control I’m building OpenThumb for.</p>
 <h2>What would you try first?</h2>
 <p>I’m still carrying my iPhone. Calls, texts and mobile data aren’t ready on this Pixel, and I want to see how it does overnight off the charger. But now I can put an Android app on my list of things to test on the actual phone.</p>
-<p><strong>Which Android app would you need to see working before you’d even consider switching?</strong> Tell me the first thing you’d try inside it. That’s the test I want to run.</p>
-<p><a href="https://getopenthumb.com/#ask">Get updates from OpenThumb</a>.</p></article></main>
+<p><strong>When was the last time your phone made something harder than it needed to be? What did you do to work around it?</strong> And if there’s an app you’d need to see working before you tried OpenThumb, tell me which one.</p>
+<div class="diary-capture" style="background:var(--steel);padding:clamp(1rem,3vw,1.5rem);border-radius:16px;display:grid;gap:.8rem">
+  <h3>Want to try OpenThumb?</h3>
+  <p>Leave your email and I’ll keep you posted. You can tell me about your phone after signing up.</p>
+  <form class="join" action="https://docs.google.com/forms/d/e/1FAIpQLSdSu2fDvBdELVkYpnv1FsP7Asqjum_5kDo0Yf93szemLbvY4g/formResponse" method="post" target="_blank" data-ask-label="What did your phone make harder recently, and what did you do instead?" data-ask-placeholder="Tell me what happened (and which app you’d need, if relevant)." data-answer-prefix="Week 3 diary: ">
+    <input type="hidden" name="entry.1096117255" value="I want to try OpenThumb (week 3 diary, no answer yet)">
+    <input type="hidden" name="entry.2018671413" value="Sent from getopenthumb.com">
+    <label for="week3-email">Your email</label>
+    <div class="line"><input id="week3-email" type="email" name="entry.495024765" autocomplete="email" required maxlength="200" placeholder="you@example.com"><button class="btn" type="submit">I want to try it</button></div>
+    <p class="err" role="alert" hidden></p>
+    <p class="note">No money or commitment. <a href="/privacy/">Privacy</a>.</p>
+  </form>
+</div></article></main>
 <footer>
   <div class="wrap">
     <nav aria-label="Footer"><a href="/people/">People</a><a href="/projects/">Projects</a><a href="/tasks/">Tasks</a><a href="/voice/">Voice</a><a href="/listening/">Listening</a><a href="/sensors/">Sensors</a><a href="/battery/">Battery</a><a href="/setup/">Setup</a><a href="/diary/">What works today</a><a href="/privacy/">Privacy</a></nav>
