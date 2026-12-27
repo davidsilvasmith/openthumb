@@ -285,7 +285,7 @@ page("setup", "Setup: it shows up ready | OpenThumb", "I set the phone up with y
      ("diary", "What works today", "The build diary"))
 
 # ---------------------------------------------------------------- pages that keep their own words
-for path in ("diary/index.html", "privacy/index.html", "404.html"):
+for path in ("diary/index.html", "diary/week-3/index.html", "privacy/index.html", "404.html"):
     f = ROOT / path
     s = f.read_text()
     main = re.search(r"<main.*?</main>", s, re.S)[0]
@@ -295,6 +295,6 @@ for path in ("diary/index.html", "privacy/index.html", "404.html"):
     desc = html.unescape(m[1]) if m else "OpenThumb"
     extra = '\n<meta name="robots" content="noindex">' if path == "404.html" else ""
     f.write_text(head(title, desc, path.replace("index.html", ""), extra) + f'\n<body class="page">\n<a class="skip" href="#main">Skip to content</a>\n{header("")}\n{main}\n{FOOT}')
-urls = "".join(f"<url><loc>https://getopenthumb.com/{p}</loc></url>" for p in [""] + [f"{p}/" for p, _ in MENU] + ["diary/", "privacy/"])
+urls = "".join(f"<url><loc>https://getopenthumb.com/{p}</loc></url>" for p in [""] + [f"{p}/" for p, _ in MENU] + ["diary/", "diary/week-3/", "privacy/"])
 (ROOT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
 print("built", 1 + len(MENU), "pages plus diary, privacy and 404")
