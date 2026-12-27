@@ -77,14 +77,14 @@
   const thanks = (box, big, small) => { box.replaceChildren(el("strong", "", big), el("p", "", small)); box.focus({ preventScroll: true }); };
   const joined = (form, email) => {
     const box = el("div", "done"); box.tabIndex = -1; box.setAttribute("role", "group"); box.setAttribute("aria-label", "You’re on the list");
-    const ask = el("form", "tell"), name = el("label", "", "What should it do for you first?"), area = el("textarea"), send = el("button", "btn", "Tell Dave"), err = el("p", "err");
-    area.id = "first"; name.htmlFor = "first"; area.maxLength = 1000; area.placeholder = "Tell me who I still owe a call."; send.type = "submit"; err.setAttribute("role", "alert"); err.hidden = true; ask.noValidate = true;
+    const ask = el("form", "tell"), name = el("label", "", form.dataset.askLabel || "What should it do for you first?"), area = el("textarea"), send = el("button", "btn", "Tell Dave"), err = el("p", "err");
+    area.id = "first"; name.htmlFor = "first"; area.maxLength = 1000; area.placeholder = form.dataset.askPlaceholder || "Tell me who I still owe a call."; send.type = "submit"; err.setAttribute("role", "alert"); err.hidden = true; ask.noValidate = true;
     ask.append(name, area, send, err, el("p", "note", "Skip it if you want. You’re already on the list."));
     ask.addEventListener("submit", async e => {
       e.preventDefault(); const text = area.value.trim();
       if (!text) { err.textContent = "Type something first. One sentence is plenty."; err.hidden = false; area.focus(); return; }
       err.hidden = true; send.disabled = true;
-      try { await post(form, email, text); } catch { send.disabled = false; err.textContent = "That didn’t send. Your words are still here, so try again."; err.hidden = false; return; }
+      try { await post(form, email, (form.dataset.answerPrefix || "") + text); } catch { send.disabled = false; err.textContent = "That didn’t send. Your words are still here, so try again."; err.hidden = false; return; }
       thanks(box, "Got it.", "I read every one.");
     });
     box.append(el("strong", "", "You’re on the list."), ask); form.replaceWith(box); box.focus({ preventScroll: true });
