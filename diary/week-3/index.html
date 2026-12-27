@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>I want my phone to leave my AirPods alone | OpenThumb</title>
-<meta name="description" content="I tried a pair of earbuds on a Pixel 11 Pro XL running Linux. Here’s what worked and what I want my phone to do when I get into the car.">
+<title>Week 3 — Three hours unplugged, Android apps and a phone that wakes up | OpenThumb</title>
+<meta name="description" content="The Pixel 11 Pro XL ran Linux unplugged for three hours with the screen on. We also ran Android apps and checked what survived a restart.">
 <link rel="canonical" href="https://getopenthumb.com/diary/week-3/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://getopenthumb.com/diary/week-3/">
-<meta property="og:title" content="I want my phone to leave my AirPods alone | OpenThumb">
-<meta property="og:description" content="I tried a pair of earbuds on a Pixel 11 Pro XL running Linux. Here’s what worked and what I want my phone to do when I get into the car.">
+<meta property="og:title" content="Week 3 — Three hours unplugged, Android apps and a phone that wakes up | OpenThumb">
+<meta property="og:description" content="The Pixel 11 Pro XL ran Linux unplugged for three hours with the screen on. We also ran Android apps and checked what survived a restart.">
 <meta property="og:image" content="https://getopenthumb.com/img/share4.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="A man’s hand slides a slim black phone into his pocket.">
@@ -29,23 +29,28 @@
   <nav class="wide" aria-label="Main"><a href="/people/">People</a><a href="/projects/">Projects</a><a href="/tasks/">Tasks</a><a href="/voice/">Voice</a><a href="/listening/">Listening</a><a href="/sensors/">Sensors</a><a href="/battery/">Battery</a><a href="/setup/">Setup</a></nav>
   <details class="menu"><summary>Menu</summary><nav aria-label="Menu"><a href="/people/">People</a><a href="/projects/">Projects</a><a href="/tasks/">Tasks</a><a href="/voice/">Voice</a><a href="/listening/">Listening</a><a href="/sensors/">Sensors</a><a href="/battery/">Battery</a><a href="/setup/">Setup</a></nav></details>
 </header>
-<main id="main" class="wrap"><p><a href="/diary/">← Build diary</a></p><h1>I want my phone to leave my AirPods alone</h1><article><time datetime="2026-12-26">December 26, 2026</time><p>David Silva Smith · Week 3</p><p>I’m talking to somebody on my AirPods. I get in the car. The person I’m talking to is suddenly coming out of the car speakers.</p>
-<p>I switch back to my AirPods. My phone switches me back to the car.</p>
-<p>I’ve actually turned off Bluetooth on my computer so it won’t grab my AirPods. I’d like to be able to tell my phone, “Keep this call on my AirPods until I tell you otherwise.”</p>
-<p>That’s a pretty good example of why I’m building OpenThumb. I want to describe something that bugs me about my phone and have it change how it works.</p>
-<h2>Tuesday morning on the living room floor</h2>
-<p>I gave the prototype a much easier assignment. Play a YouTube video through a pair of earbuds.</p>
+<main id="main" class="wrap"><p><a href="/diary/">← Build diary</a></p><h1>Week 3 — Three hours unplugged, Android apps and a phone that wakes up</h1><article><time datetime="2026-12-26">December 26, 2026</time><p>David Silva Smith · Week 3</p><p>A couple of weeks ago I was staring at a black screen. On Saturday my Pixel 11 Pro XL ran Linux for just over three hours straight off the charger with the screen on. It started at <strong>85% battery and finished at 65%</strong>.</p>
+<p>I finally have a number I can use. Leave the screen on for an hour under those conditions and it costs about six and a half points of battery. Now I want to see what it costs to leave the phone in my pocket all day.</p>
+<h2>What happens when I turn it off?</h2>
+<p>We tried three different versions of that question this week.</p>
+<p><strong>Put it to sleep.</strong> On Tuesday we found a bug that could crash programs when the phone woke up. Our test caught it five times in a row. After a fix, all five attempts passed. On Wednesday we let the phone sleep for half an hour. It woke up and reconnected to Wi-Fi.</p>
+<p><strong>Restart it.</strong> On Christmas Day we saved a file and changed a setting inside Android, then restarted the whole phone. Both survived. We also went back to an older version of the phone’s boot software and forward again on Saturday. All 12 groups of data and settings we checked made the round trip.</p>
+<p><strong>Shut it all the way down.</strong> When the Pixel powered back up Saturday, the home screen came up, Wi-Fi was on and the little program measuring battery life started right back up on its own.</p>
+<h2>Wait, Android apps on a Linux phone?</h2>
+<p>Yes. We ran Android’s Calculator and Settings on the Pixel using software called Waydroid. We could see them on the phone’s own screen. We also opened the Linux versions of Clocks and Contacts.</p>
+<p>Calculator is a funny app to be excited about. I already have one. What I care about is whether I can change the way my phone works and still use an Android app I depend on. Now we have a way to start answering that question one app at a time.</p>
+<p>The flashlight lit up the room, too. We turned the screen brightness down and back up, changed the charging limit from 100% to 80% and back, and watched the phone stop and resume charging on command.</p>
+<h2>Here’s what it looked like Tuesday morning</h2>
+<p>I shot this on the living room floor on December 22. You’re seeing the phone before the sleep fix and four days before the battery results came in.</p>
 <figure style="margin:1.6rem 0"><iframe title="Testing Linux on a Pixel 11 Pro XL, week 3" width="960" height="540" style="display:block;border:0;border-radius:12px;width:100%;aspect-ratio:16/9;height:auto" src="https://www.youtube-nocookie.com/embed/DQtD-ilAvjE" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption style="margin-top:0.6rem;font-size:0.95rem">December 22, 2026 · 1 min 26 sec · <a href="https://www.youtube.com/watch?v=DQtD-ilAvjE">Watch on YouTube</a></figcaption></figure>
-<p>A couple of weeks earlier I’d been looking at a black screen. Now I could pick up the Pixel 11 Pro XL, open the browser, type in an address and watch a site load. Some taps still felt slow. I also managed to convince myself Wi-Fi was broken because my own website wouldn’t load. Microsoft’s loaded just fine.</p>
-<p>The sound kept cutting out, so I tried a pair of earbuds my wife picked up at an event. I spent a decent chunk of the morning trying to remember how to put them in pairing mode.</p>
-<p>The phone found them. It said “Connected.” I could hear the video in my right ear. About the time I said it was working better, it went silent. I never heard anything in my left ear.</p>
-<p>I don’t know yet whether to blame the earbuds or the phone. I do know I’d be pretty annoyed if I’d paid for that experience.</p>
-<h2>What I want to try next</h2>
-<p>First I want to borrow a pair I know works, play something all the way through and hear it in both ears.</p>
-<p>Then I want to take a call on my AirPods, get into my parked car and count how many times I have to switch the audio back. I’ll try it on my iPhone first. If a setting already gets that number to zero, I want to know that before I spend time building it.</p>
-<p>Keeping a call where I put it is still on my wish list. The video shows you where the prototype is today.</p>
-<p><strong>When was the last time your phone moved a call somewhere you didn’t want it?</strong> Tell me which devices were involved and what you did to get the call back. I’m especially interested in the setting you ended up turning off.</p>
-<p><a href="https://getopenthumb.com/">Get updates from OpenThumb</a>.</p></article></main>
+<p>I managed to convince myself Wi-Fi was broken because my website wouldn’t load. Microsoft’s opened just fine.</p>
+<p>The earbuds gave me more trouble. The phone said “Connected.” I could hear the right one. Then it went silent. I never heard the left one. A different headset had worked in an earlier test, so I want to try both pairs side by side.</p>
+<p>This is personal for me. I’ll be talking on my AirPods, get in the car and suddenly the other person is coming through the car speakers. I switch back. My phone switches me right back to the car.</p>
+<p>I want to be able to say, “Keep this call on my AirPods until I tell you otherwise.” That’s the kind of control I’m building OpenThumb for.</p>
+<h2>What would you try first?</h2>
+<p>I’m still carrying my iPhone. Calls, texts and mobile data aren’t ready on this Pixel, and I want to see how it does overnight off the charger. But now I can put an Android app on my list of things to test on the actual phone.</p>
+<p><strong>Which Android app would you need to see working before you’d even consider switching?</strong> Tell me the first thing you’d try inside it. That’s the test I want to run.</p>
+<p><a href="https://getopenthumb.com/#ask">Get updates from OpenThumb</a>.</p></article></main>
 <footer>
   <div class="wrap">
     <nav aria-label="Footer"><a href="/people/">People</a><a href="/projects/">Projects</a><a href="/tasks/">Tasks</a><a href="/voice/">Voice</a><a href="/listening/">Listening</a><a href="/sensors/">Sensors</a><a href="/battery/">Battery</a><a href="/setup/">Setup</a><a href="/diary/">What works today</a><a href="/privacy/">Privacy</a></nav>
